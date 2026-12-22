@@ -44,7 +44,26 @@
 					"items": {
 						"value": "@activity('read source table list').output.value",
 						"type": "Expression"
-					}
+					},
+					"activities": [
+						{
+							"name": "abc",
+							"type": "SetVariable",
+							"dependsOn": [],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "abc",
+								"value": {
+									"value": "@item().table_id",
+									"type": "Expression"
+								}
+							}
+						}
+					]
 				}
 			}
 		],
@@ -52,6 +71,11 @@
 			"table_id": {
 				"type": "string",
 				"defaultValue": "1"
+			}
+		},
+		"variables": {
+			"abc": {
+				"type": "String"
 			}
 		},
 		"annotations": []
