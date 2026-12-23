@@ -5,8 +5,6 @@
 			{
 				"name": "Read table details",
 				"type": "Lookup",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
@@ -19,6 +17,10 @@
 				"typeProperties": {
 					"source": {
 						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "select * from ctrl.table_config where table_id =@{pipeline().parameters.table_id}",
+							"type": "Expression"
+						},
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
@@ -74,7 +76,7 @@
 					"source": {
 						"type": "PostgreSqlV2Source",
 						"query": {
-							"value": "select * from @{activity('Read table details').output.firstRow.source_schema}.@{activity('Read table details').output.firstRow.source_table_name}",
+							"value": "select * from @{activity('Read table details').output.firstRow.source_schema_name}.@{activity('Read table details').output.firstRow.source_table_name}",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00"
@@ -109,7 +111,7 @@
 						"referenceName": "ds_adls_Parquet",
 						"type": "DatasetReference",
 						"parameters": {
-							"container": "landing",
+							"container": "landing-external",
 							"folder": {
 								"value": "@concat(\n    activity('Read table details').output.firstRow.source_system,\n    '/',\n    activity('Read table details').output.firstRow.source_table_name,\n    '/',\n    variables('current_time')\n)",
 								"type": "Expression"
